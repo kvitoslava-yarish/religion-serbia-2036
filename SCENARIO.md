@@ -52,9 +52,27 @@ happening around them.
 generations are only a few points away from each other in reality — what matters
 is that they all bend at the same moment, in 2006.*
 
-That makes 2036 genuinely uncertain. The one force that is predictable —
-old generations being replaced by new ones — barely matters here, because the
-new ones look like the old ones.
+**With one exception: going to church.** Believing and belonging really are the
+same across the generations — on those two, a Serb born in 1990 looks almost
+exactly like one born in 1940. Attendance does not behave that way. In 2017 the
+oldest Serbs were in church monthly at about 27%, the youngest at about 16%. That
+is a genuine generational gap, and it is the one place where the Western European
+pattern shows up in Serbia at all.
+
+It matters for the forecast, because it is the only part of Serbian religious
+life that will decline on its own. As the older, church-going cohorts die, nobody
+behind them attends at the same rate, so the national attendance figure drifts
+down even if nobody changes their mind. Believing and belonging have no such
+mechanism working on them.
+
+That is why the three dimensions part company in the projection below: attendance
+is pulled downward by demography, while believing and belonging simply stay where
+the last period shock left them.
+
+Beyond that one exception, 2036 is genuinely uncertain. The force that is
+normally predictable — old generations being replaced by new ones — barely
+matters here, because on two of the three dimensions the new ones look like the
+old ones.
 
 ## 2036
 
@@ -82,7 +100,8 @@ cannot see turning points, applied to a country whose religiosity turns, has to
 be stated with that much humility.
 
 **The most likely shape of 2036: belonging stays near-universal, believing drifts
-down slowly, and practice stays low.** Serbia keeps its Orthodox identity as a
+down slowly, and practice slides lowest of all — the one dimension with a real
+generational gap behind it.** Serbia keeps its Orthodox identity as a
 national marker while weekly religious life stays a minority activity. That is
 not secularisation in the Western sense — nobody is leaving the church — it is
 religion settling into a role as cultural background rather than weekly habit.

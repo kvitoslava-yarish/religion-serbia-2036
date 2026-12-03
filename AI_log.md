@@ -36,7 +36,6 @@ Written as I typed them, mistakes included. Screenshots are noted in brackets.
 13. `не зочу іспанію що ще можна`
 14. `го сербію`
 15. `який тут аутпут`
-16. `видали і поясни що треба було зробити у завдання`
 17. `this one is bad rendered  i dont see the generatios clearly also why i ddin add
     the resilt info md files i mean raphs. also i want to see more analysis by
     cohort like prediction for 2036 if possibe`
@@ -49,7 +48,6 @@ Written as I typed them, mistakes included. Screenshots are noted in brackets.
 21. `nice but move legen from the graph to left or right two white part`
 22. `якщо треба розтягни або стисти графік`
 23. *[screenshot of the cohort-profile chart]* `for which year`
-24. `апдейтни лог тоді теж`
 
 ---
 
