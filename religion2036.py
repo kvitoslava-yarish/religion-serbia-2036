@@ -350,19 +350,41 @@ def charts(wv, ct, fc, cf=None):
     f.tight_layout(rect=[0, .15, 1, .93])
     f.savefig(f"{FIG}/fig2_cohorts.png"); plt.close(f)
 
-    # ---- Fig 3: cohort level at last observation -------------------------
-    f, ax = plt.subplots(figsize=(6.6, 3.2))
-    for dim, c in COL.items():
-        tr = cohort_trends(ct, dim, SLOPE_MODE)
-        cs = sorted(k for k in tr if 1930 <= k <= 1990)
-        ax.plot(cs, [tr[k]["level"] for k in cs], "-o", color=c, lw=2, ms=6,
-                label=dim.capitalize())
-    ax.set_xlabel("Birth cohort"); ax.set_ylabel("% at last observation")
-    ax.set_ylim(0, 100); ax.set_xticks(sorted(c for c in COH_COL if 1930 <= c <= 1990))
-    ax.set_title("Cohorts barely differ from each other - the lines are flat",
-                 loc="left", fontweight="bold", color=INK)
-    ax.legend(frameon=False, fontsize=8)
-    f.tight_layout(); f.savefig(f"{FIG}/fig3_cohort_gradient.png"); plt.close(f)
+    # ---- Fig 3: cohort profile, one line per survey wave -----------------
+    # NOT "at last observation": different cohorts were last seen in different
+    # waves (the 1930s cohort drops out after 2006, which was the peak of the
+    # revival), so a last-observation chart compares different years and makes
+    # the oldest cohort look unusually religious. Here each wave is drawn
+    # separately, so every comparison is within one year.
+    g0 = ct[ct.n >= 40]
+    waves = sorted(g0.year.unique())
+    wcol = {w: c for w, c in zip(waves, ["#cfd6dc", "#9fb0bd", "#5d7a8c", "#1f2933"])}
+    f, axes = plt.subplots(1, 3, figsize=(11.6, 3.9))
+    for ax, (dim, dcol) in zip(axes, COL.items()):
+        gg = g0.dropna(subset=[dim])
+        for w in waves:
+            d = gg[(gg.year == w) & (gg.cohort.between(1930, 1990))].sort_values("cohort")
+            if len(d) < 3:
+                continue
+            ax.plot(d.cohort, d[dim], "-o", ms=5, lw=2.2, color=wcol[w],
+                    label=str(int(w)), zorder=3,
+                    markeredgecolor="white", markeredgewidth=.9)
+        lo, hi = gg[dim].min(), gg[dim].max()
+        pad = max(2.0, (hi - lo) * .14)
+        ax.set_ylim(lo - pad, hi + pad)
+        ax.set_xticks([1930, 1950, 1970, 1990])
+        ax.tick_params(labelsize=8.5)
+        ax.set_xlabel("Birth cohort", fontsize=8.5)
+        ax.set_title(dim.capitalize(), loc="left", fontsize=10.5,
+                     fontweight="bold", color=dcol, pad=6)
+    axes[0].set_ylabel("% of adults in that cohort", fontsize=8.5)
+    axes[0].legend(frameon=False, fontsize=8.5, title="Survey wave",
+                   title_fontsize=8.5, loc="best")
+    f.suptitle("Within one wave the cohort profile is nearly flat; "
+               "between waves the whole curve shifts",
+               x=.012, ha="left", fontsize=11, fontweight="bold", color=INK)
+    f.tight_layout(rect=[0, 0, 1, .91])
+    f.savefig(f"{FIG}/fig3_cohort_gradient.png"); plt.close(f)
 
     # ---- Fig 4: back-cast -------------------------------------------------
     bc = pd.read_csv(f"{TAB}/backcast.csv")

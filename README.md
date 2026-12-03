@@ -126,7 +126,19 @@ readable. In absolute terms the cohorts are only a few percentage points apart â
 the vertical separation here is a zoom, not a large difference. What the chart
 shows is the shape: every generation rises to 2006 and falls after, together.*
 
-![Cohort levels at last observation](outputs/figures/fig3_cohort_gradient.png)
+![Cohort profile by survey wave](outputs/figures/fig3_cohort_gradient.png)
+
+*Each line is one survey wave, so every comparison is made within a single year.
+Reading left to right inside any one line: the generations sit at almost the same
+level. Reading between the lines: the whole curve lifts to 2006 and drops back by
+2017. Practice is the partial exception â€” in 2017 the older cohorts still attend
+somewhat more than the younger ones, which is why its period-to-cohort ratio
+(1.12) is much lower than believing's or belonging's (2.8).*
+
+An earlier version of this chart plotted each cohort "at its last observation".
+That was misleading: the 1930s cohort drops out of the sample after 2006, the
+peak year of the revival, so it appeared far more religious than the rest when
+the real difference was the year it was measured in.
 
 In Serbia the generations barely differ from each other, but every generation
 moves together over time. Change is a **period effect**, not cohort replacement.
@@ -156,7 +168,7 @@ outputs/tables/
 outputs/figures/
   fig1_three_dimensions.png    series + projected ranges
   fig2_cohorts.png             every cohort, every wave
-  fig3_cohort_gradient.png     cohort levels at last observation
+  fig3_cohort_gradient.png     cohort profile within each survey wave
   fig4_backcast.png            predicted vs actual in the self-test
   fig5_cohort_forecast.png     every cohort projected to 2036
 ```
