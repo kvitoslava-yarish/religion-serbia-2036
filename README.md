@@ -1,7 +1,5 @@
 # Religion in Serbia, 2036
 
-Homework 5, Sociology (T. Brik), KSE — Kvitoslava Yarish
-
 **Question.** What will religion in Serbia look like in 2036 — who will believe,
 who will belong, who will practise?
 
@@ -64,6 +62,8 @@ by 17 pp.
 Rather than hide this, the forecast interval is widened by the measured error.
 That is what the self-test is for.
 
+![Self-test](outputs/figures/fig4_backcast.png)
+
 ## Result
 
 | Dimension | 2017 (observed) | 2036 (projected) |
@@ -71,6 +71,35 @@ That is what the self-test is for.
 | Believing | 74.3% | **56 – 84%** |
 | Belonging | 92.9% | **81 – 100%** |
 | Practice | 20.1% | **2 – 26%** |
+
+![Three dimensions and the 2036 range](outputs/figures/fig1_three_dimensions.png)
+
+## The same forecast, cohort by cohort
+
+`outputs/tables/cohort_forecast_2036.csv` opens up the national number. Each
+birth cohort is carried forward on its own: the bar is the span between the two
+scenarios, the open circle is where that cohort actually stood in 2017.
+
+![Each cohort projected to 2036](outputs/figures/fig5_cohort_forecast.png)
+
+| Cohort | Age in 2036 | Believing 2036 | Belonging 2036 | Practice 2036 |
+|---|---|---|---|---|
+| born 1950s | 81 | 67 – 75% | 83 – 90% | 15 – 21% |
+| born 1960s | 71 | 62 – 73% | 95 – 96% | 14 – 19% |
+| born 1970s | 61 | 64 – 74% | 89 – 94% | 8 – 21% |
+| born 1980s | 51 | 62 – 74% | 94 – 96% | 11 – 17% |
+| born 1990s | 41 | 65 – 76% | 90 – 93% | 11 – 16% |
+| born 2000s* | 31 | 73% | 95% | 13% |
+| born 2010s* | 21 | 72% | 95% | 11% |
+
+\* Too young to have been surveyed in 2017; their level is read off the
+between-cohort gradient, so it carries no range of its own.
+
+Notice how little vertical spread there is. Every cohort, old and young, lands
+in roughly the same place: believing in the 60s–70s, belonging in the 90s,
+practice between 10 and 20 per cent. That is the whole forecast in one picture —
+and the reason the national number barely moves even though the population turns
+over completely.
 
 ## Why the intervals are so wide
 
@@ -81,6 +110,10 @@ That is what the self-test is for.
 | believing | 3.7 pp | 10.2 pp | 2.76 |
 | belonging | 2.7 pp | 7.6 pp | 2.78 |
 | practice | 5.1 pp | 5.7 pp | 1.12 |
+
+![Every cohort across waves](outputs/figures/fig2_cohorts.png)
+
+![Cohort levels at last observation](outputs/figures/fig3_cohort_gradient.png)
 
 In Serbia the generations barely differ from each other, but every generation
 moves together over time. Change is a **period effect**, not cohort replacement.
@@ -100,17 +133,19 @@ SCENARIO.md                  one page for a general reader
 MY_FORECAST.md               my own forecast, written last
 AI_log.md                    AI-use log
 outputs/tables/
-  by_wave.csv                three dimensions by survey wave
-  by_cohort.csv              three dimensions by cohort x wave
-  backcast.csv               self-test results
-  slope_mode_choice.csv      method chosen by back-cast error
-  period_vs_cohort.csv       period effect vs cohort replacement
-  forecast_2036.csv/.json    the projection
+  by_wave.csv                  three dimensions by survey wave
+  by_cohort.csv                three dimensions by cohort x wave
+  cohort_forecast_2036.csv     every cohort projected to 2036
+  backcast.csv                 self-test results
+  slope_mode_choice.csv        method chosen by back-cast error
+  period_vs_cohort.csv         period effect vs cohort replacement
+  forecast_2036.csv/.json      the national projection
 outputs/figures/
-  fig1_three_dimensions.png  series + projected ranges
-  fig2_cohorts.png           every cohort, every wave
-  fig3_cohort_gradient.png   cohort levels at last observation
-  fig4_backcast.png          predicted vs actual in the self-test
+  fig1_three_dimensions.png    series + projected ranges
+  fig2_cohorts.png             every cohort, every wave
+  fig3_cohort_gradient.png     cohort levels at last observation
+  fig4_backcast.png            predicted vs actual in the self-test
+  fig5_cohort_forecast.png     every cohort projected to 2036
 ```
 
 ## Reproducing

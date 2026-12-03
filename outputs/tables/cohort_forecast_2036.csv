@@ -1,0 +1,8 @@
+cohort,age_in_2036,status,believing_last_obs,believing_2036_low,believing_2036_high,belonging_last_obs,belonging_2036_low,belonging_2036_high,practice_last_obs,practice_2036_low,practice_2036_high
+1950,81,observed,74.9,67.3,74.9,89.8,83.2,89.8,21.3,14.6,21.3
+1960,71,observed,73.2,62.2,73.2,95.8,94.9,95.8,19.4,14.1,19.4
+1970,61,observed,74.3,63.7,74.3,93.8,89.2,93.8,20.6,7.9,20.6
+1980,51,observed,73.9,61.5,73.9,94.4,94.4,95.7,17.4,11.0,17.4
+1990,41,observed,75.6,65.1,75.6,92.8,90.1,92.8,16.1,10.8,16.1
+2000,31,new (extrapolated),,72.7,72.7,,94.6,94.6,,12.9,12.9
+2010,21,new (extrapolated),,71.9,71.9,,95.0,95.0,,10.7,10.7

@@ -16,6 +16,8 @@ That gap is the whole story. Orthodox identity in Serbia is close to universal,
 but it is mostly an identity rather than a practice. Four out of five people who
 call themselves Orthodox are not in church in any given month.
 
+![Religion in Serbia 1996-2017 and projected to 2036](outputs/figures/fig1_three_dimensions.png)
+
 ## What happened since 1996
 
 Serbian religiosity did not drift. It surged and then fell back.
@@ -44,6 +46,8 @@ single generation over time is about 10. Serbs did not inherit their religiosity
 from a generational trend; they changed together, in response to what was
 happening around them.
 
+![Every generation moves together](outputs/figures/fig2_cohorts.png)
+
 That makes 2036 genuinely uncertain. The one force that is predictable —
 old generations being replaced by new ones — barely matters here, because the
 new ones look like the old ones.
@@ -55,6 +59,13 @@ new ones look like the old ones.
 | Call themselves religious | 74% | **56–84%** |
 | Belong to a denomination | 93% | **81–100%** |
 | Attend monthly | 20% | **2–26%** |
+
+![Each cohort projected to 2036](outputs/figures/fig5_cohort_forecast.png)
+
+Projected one generation at a time, the picture is striking: the people who will
+be 21 in 2036 and the people who will be 81 end up in almost the same place.
+Serbia is not waiting for a less religious generation to arrive. It does not
+have one.
 
 These ranges are wide on purpose. We tested the method by hiding the 2017 wave,
 predicting it from the earlier data, and comparing: it was wrong by an average of

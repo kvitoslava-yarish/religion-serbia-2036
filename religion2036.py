@@ -212,6 +212,46 @@ def backcast(s, phi=PHI, slope_mode=SLOPE_MODE):
                              slope_mode=slope_mode))
     return pd.DataFrame(rows)
 
+def cohort_forecast(ct, target=TARGET, phi=PHI, slope_mode=SLOPE_MODE):
+    """Project EACH birth cohort separately to the target year.
+
+    Shows which cohorts are carried forward from observation and which are new
+    (born after the last survey, so their level is read off the between-cohort
+    gradient). This is the detail behind the single national number."""
+    rows = {}
+    for dim in DIMS:
+        tr = cohort_trends(ct, dim, slope_mode)
+        if not tr:
+            continue
+        grad, icpt = cohort_gradient(tr, dim)
+        slopes = [v["slope"] for v in tr.values() if np.isfinite(v["slope"])]
+        typ = float(np.median(slopes)) if slopes else 0.0
+        for c in range(1940, target - 17, 10):
+            age = target - c - 5
+            if not (18 <= age <= 85):
+                continue
+            r = rows.setdefault(c, dict(cohort=c, age_in_2036=age,
+                                        status="observed" if c in tr else "new (extrapolated)"))
+            if c in tr:
+                lv, yr = tr[c]["level"], tr[c]["year"]
+                sl = tr[c]["slope"] if np.isfinite(tr[c]["slope"]) else typ
+                frozen = lv
+                drift = lv + sl * damped_horizon(target - yr, phi)
+                r[f"{dim}_last_obs"] = round(lv, 1)
+                r[f"{dim}_last_year"] = yr
+            else:
+                frozen = drift = icpt + grad * c
+                r[f"{dim}_last_obs"] = np.nan
+                r[f"{dim}_last_year"] = np.nan
+            r[f"{dim}_2036_low"] = round(min(100, max(0, min(frozen, drift))), 1)
+            r[f"{dim}_2036_high"] = round(min(100, max(0, max(frozen, drift))), 1)
+    out = pd.DataFrame(rows.values()).sort_values("cohort")
+    cols = ["cohort", "age_in_2036", "status"]
+    for dim in DIMS:
+        cols += [f"{dim}_last_obs", f"{dim}_2036_low", f"{dim}_2036_high"]
+    return out[[c for c in cols if c in out.columns]]
+
+
 def period_vs_cohort(ct):
     """Is the change driven by generations replacing each other, or by everyone
     moving at once? Compare the spread BETWEEN cohorts inside a wave with the
@@ -235,16 +275,23 @@ def period_vs_cohort(ct):
 # --------------------------------------------------------------------------
 # 6. CHARTS
 # --------------------------------------------------------------------------
-def charts(wv, ct, fc):
+def charts(wv, ct, fc, cf=None):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False,
                          "axes.spines.right": False, "figure.dpi": 200,
                          "axes.grid": True, "grid.alpha": .25, "grid.linewidth": .5})
     COL = {"believing": "#1d6a96", "belonging": "#b5561f", "practice": "#2e7d5b"}
     INK, MUT = "#1f2933", "#8a9099"
+    # distinct, ordered palette for birth cohorts (oldest -> youngest)
+    COH_COL = {1910: "#6b4e2e", 1920: "#8c5a2b", 1930: "#c2762a",
+               1940: "#d4a12a", 1950: "#7fa63f", 1960: "#2e8b57",
+               1970: "#2f8fa8", 1980: "#3b5fb0", 1990: "#6a4ca8",
+               2000: "#8e4b9e", 2010: "#a8457a"}
+    def ccol(c): return COH_COL.get(c, "#999999")
 
-    # Fig 1 - three dimensions over time + forecast range
+    # ---- Fig 1: three dimensions + forecast band -------------------------
     f, ax = plt.subplots(figsize=(7.0, 3.6))
     for dim, c in COL.items():
         g = wv.dropna(subset=[dim])
@@ -258,63 +305,124 @@ def charts(wv, ct, fc):
     ax.axvline(wv.year.max(), color=MUT, ls="--", lw=.8)
     ax.text(wv.year.max() + .6, 96, "last observed wave", fontsize=7.5, color=MUT)
     ax.set_xlim(1988, 2043); ax.set_ylim(0, 100)
-    ax.set_ylabel("% of adults"); ax.set_xlabel("")
+    ax.set_ylabel("% of adults")
     ax.set_title(f"Religion in Serbia, 1996-2017 and projected to {TARGET}",
                  loc="left", fontweight="bold", color=INK)
     ax.legend(frameon=False, fontsize=8, loc="lower left")
     f.tight_layout(); f.savefig(f"{FIG}/fig1_three_dimensions.png"); plt.close(f)
 
-    # Fig 2 - cohort panels
-    f, axes = plt.subplots(1, 3, figsize=(9.6, 3.1), sharey=True)
-    for ax, (dim, c) in zip(axes, COL.items()):
-        for co, g in ct.dropna(subset=[dim]).groupby("cohort"):
+    # ---- Fig 2: cohorts, one panel per dimension, proper legend ----------
+    use = ct[(ct.n >= 60)].dropna(subset=list(DIMS), how="all")
+    cohorts = sorted(c for c in use.cohort.unique()
+                     if use[use.cohort == c].shape[0] >= 2 and 1930 <= c <= 1990)
+    f, axes = plt.subplots(1, 3, figsize=(10.4, 4.3), sharey=True)
+    for ax, (dim, dcol) in zip(axes, COL.items()):
+        g0 = use.dropna(subset=[dim])
+        for co in cohorts:
+            g = g0[g0.cohort == co].sort_values("year")
             if len(g) < 2:
                 continue
-            ax.plot(g.year, g[dim], "-o", ms=3, lw=1.3, alpha=.85,
-                    color=plt.cm.viridis((co - 1900) / 110))
-            ax.annotate(str(co)[-2:] + "s", (g.year.iloc[-1], g[dim].iloc[-1]),
-                        xytext=(3, 0), textcoords="offset points", fontsize=6.5,
-                        color=MUT, va="center")
-        ax.set_title(dim.capitalize(), loc="left", fontsize=9.5,
-                     fontweight="bold", color=c)
-        ax.set_ylim(0, 100)
-    axes[0].set_ylabel("% of adults in cohort")
-    f.suptitle("Each line is one birth cohort followed across waves",
-               x=.01, ha="left", fontsize=10, fontweight="bold", color=INK)
-    f.tight_layout(rect=[0, 0, 1, .94])
+            ax.plot(g.year, g[dim], "-o", ms=4.5, lw=2.0, color=ccol(co),
+                    alpha=.95, zorder=3, markeredgecolor="white", markeredgewidth=.8)
+        ax.set_title(dim.capitalize(), loc="left", fontsize=10.5,
+                     fontweight="bold", color=dcol, pad=8)
+        ax.set_ylim(0, 100); ax.set_xlim(1994, 2019)
+        ax.set_xticks([1996, 2001, 2006, 2017])
+        ax.tick_params(labelsize=8)
+    axes[0].set_ylabel("% of adults in that cohort")
+    handles = [Line2D([], [], color=ccol(c), lw=2.6,
+                      label=f"born {c}s  ({2017 - c - 5} yrs in 2017)")
+               for c in cohorts]
+    ncol = 4 if len(cohorts) > 4 else len(cohorts)
+    f.legend(handles=handles, frameon=False, fontsize=8.5, ncol=ncol,
+             loc="lower center", bbox_to_anchor=(.5, .012), columnspacing=2.2,
+             handlelength=1.8, handletextpad=.6)
+    f.suptitle("Every generation moves together: the lines are parallel, not fanned out",
+               x=.012, ha="left", fontsize=11, fontweight="bold", color=INK)
+    f.tight_layout(rect=[0, .16, 1, .93])
     f.savefig(f"{FIG}/fig2_cohorts.png"); plt.close(f)
 
-    # Fig 3 - cohort levels at last observation
-    f, ax = plt.subplots(figsize=(6.4, 3.2))
+    # ---- Fig 3: cohort level at last observation -------------------------
+    f, ax = plt.subplots(figsize=(6.6, 3.2))
     for dim, c in COL.items():
         tr = cohort_trends(ct, dim, SLOPE_MODE)
-        cs = sorted(tr); vals = [tr[k]["level"] for k in cs]
-        ax.plot(cs, vals, "-o", color=c, lw=1.8, ms=5, label=dim.capitalize())
+        cs = sorted(k for k in tr if 1930 <= k <= 1990)
+        ax.plot(cs, [tr[k]["level"] for k in cs], "-o", color=c, lw=2, ms=6,
+                label=dim.capitalize())
     ax.set_xlabel("Birth cohort"); ax.set_ylabel("% at last observation")
-    ax.set_ylim(0, 100)
-    ax.set_title("Younger cohorts start lower on every dimension",
+    ax.set_ylim(0, 100); ax.set_xticks(sorted(c for c in COH_COL if 1930 <= c <= 1990))
+    ax.set_title("Cohorts barely differ from each other - the lines are flat",
                  loc="left", fontweight="bold", color=INK)
     ax.legend(frameon=False, fontsize=8)
     f.tight_layout(); f.savefig(f"{FIG}/fig3_cohort_gradient.png"); plt.close(f)
 
-    # Fig 4 - back-cast
+    # ---- Fig 4: back-cast -------------------------------------------------
     bc = pd.read_csv(f"{TAB}/backcast.csv")
     if len(bc):
-        f, ax = plt.subplots(figsize=(6.4, 3.0))
+        f, ax = plt.subplots(figsize=(6.8, 3.0))
         x = np.arange(len(bc))
         ax.errorbar(x, bc.pred_mid,
-                    yerr=[bc.pred_mid - bc[["pred_low","pred_high"]].min(axis=1),
-                          bc[["pred_low","pred_high"]].max(axis=1) - bc.pred_mid],
+                    yerr=[bc.pred_mid - bc[["pred_low", "pred_high"]].min(axis=1),
+                          bc[["pred_low", "pred_high"]].max(axis=1) - bc.pred_mid],
                     fmt="o", color=MUT, capsize=4, label="predicted (range)")
-        ax.scatter(x, bc.actual, color="#b5561f", zorder=5, label="actual")
+        ax.scatter(x, bc.actual, color="#b5561f", zorder=5, s=45, label="actual")
+        for i, r in enumerate(bc.itertuples()):
+            ax.annotate(f"{r.error_pp:+.1f}", (i, max(r.actual, r.pred_mid)),
+                        xytext=(0, 9), textcoords="offset points", ha="center",
+                        fontsize=7.5, color=INK)
         ax.set_xticks(x)
         ax.set_xticklabels([f"{r.dimension}\n{r.held_out_wave}" for r in bc.itertuples()],
-                           fontsize=7.5)
-        ax.set_ylabel("% of adults"); ax.set_ylim(0, 100)
-        ax.set_title("Self-test: hide a wave, predict it, compare",
+                           fontsize=8)
+        ax.set_ylabel("% of adults"); ax.set_ylim(0, 108)
+        ax.set_title("Self-test: hide a wave, predict it, compare (error in pp)",
                      loc="left", fontweight="bold", color=INK)
-        ax.legend(frameon=False, fontsize=8)
+        ax.legend(frameon=False, fontsize=8, loc="lower left")
         f.tight_layout(); f.savefig(f"{FIG}/fig4_backcast.png"); plt.close(f)
+
+    # ---- Fig 5: every cohort projected to 2036 ---------------------------
+    if cf is not None and len(cf):
+        f, axes = plt.subplots(1, 3, figsize=(10.4, 3.4), sharey=True)
+        for ax, (dim, dcol) in zip(axes, COL.items()):
+            lo, hi = f"{dim}_2036_low", f"{dim}_2036_high"
+            if lo not in cf:
+                continue
+            d = cf.dropna(subset=[lo]).sort_values("cohort")
+            y = np.arange(len(d))
+            for i, r in enumerate(d.itertuples()):
+                a, b = getattr(r, lo), getattr(r, hi)
+                obs = r.status == "observed"
+                if abs(b - a) < 0.6:          # single-point estimate -> draw a marker
+                    ax.plot(a, i, "D", ms=7, color=ccol(r.cohort),
+                            alpha=.55, markeredgecolor=ccol(r.cohort),
+                            markeredgewidth=1.4, zorder=4)
+                else:
+                    ax.plot([a, b], [i, i], lw=7, solid_capstyle="round",
+                            color=ccol(r.cohort), alpha=.95 if obs else .45, zorder=3)
+                last = getattr(r, f"{dim}_last_obs", np.nan)
+                if np.isfinite(last):
+                    ax.plot(last, i, "o", ms=5, color="white",
+                            markeredgecolor=ccol(r.cohort), markeredgewidth=1.8,
+                            zorder=5)
+            ax.set_yticks(y)
+            ax.set_yticklabels([f"{int(r.cohort)}s" for r in d.itertuples()], fontsize=8)
+            ax.set_xlim(0, 100)
+            ax.set_title(dim.capitalize(), loc="left", fontsize=10.5,
+                         fontweight="bold", color=dcol)
+            ax.invert_yaxis()
+        axes[0].set_ylabel("Birth cohort")
+        leg = [Line2D([], [], color="#777", lw=7, alpha=.95,
+                      label="surveyed cohort: range of the two scenarios"),
+               Line2D([], [], color="#777", marker="D", ls="", ms=7, alpha=.55,
+                      label="cohort too young to have been surveyed"),
+               Line2D([], [], color="#777", marker="o", ls="", mfc="white",
+                      mew=1.8, label="last observed value (2017)")]
+        f.legend(handles=leg, frameon=False, fontsize=8.2, ncol=3,
+                 loc="lower center", bbox_to_anchor=(.5, -.02))
+        f.suptitle(f"Each birth cohort projected to {TARGET}: the generations end up on top of each other",
+                   x=.012, ha="left", fontsize=11, fontweight="bold", color=INK)
+        f.tight_layout(rect=[0, .10, 1, .92])
+        f.savefig(f"{FIG}/fig5_cohort_forecast.png"); plt.close(f)
+
 
 # --------------------------------------------------------------------------
 # 7. MAIN
@@ -342,6 +450,10 @@ def main():
     tu.to_csv(f"{TAB}/slope_mode_choice.csv", index=False)
     print("\n--- CHOOSING THE METHOD BY BACK-CAST ERROR ---")
     print(tu.to_string(index=False))
+
+    cf = cohort_forecast(ct); cf.to_csv(f"{TAB}/cohort_forecast_2036.csv", index=False)
+    print("\n--- EACH COHORT PROJECTED TO 2036 ---")
+    print(cf.to_string(index=False))
 
     pc = period_vs_cohort(ct); pc.to_csv(f"{TAB}/period_vs_cohort.csv", index=False)
     print("\n--- PERIOD EFFECT OR COHORT REPLACEMENT? ---")
@@ -390,7 +502,7 @@ def main():
 
     json.dump(fc, open(f"{TAB}/forecast_2036.json", "w"), indent=2)
     pd.DataFrame(fc).T.to_csv(f"{TAB}/forecast_2036.csv")
-    charts(wv, ct, fc)
+    charts(wv, ct, fc, cf)
     print(f"\nwritten: {TAB} and {FIG}")
 
 if __name__ == "__main__":
