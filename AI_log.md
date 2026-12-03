@@ -21,35 +21,35 @@ run blind.
 
 Written as I typed them, mistakes included. Screenshots are noted in brackets.
 
-2. `дай посилання на які сайти треба зареєструватися щоб взяьи дані`
-3. `так які мені треба фалйи і де взяти зочу напйовніші дані`
-4. *[screenshot of GESIS search results]* `which`
-8. `а що я втрачаю без того файлу`
-9. `а яка країна має повні дані`
-10. `чи можу я звідси взяти всі потрібні дані`
-11. `https://europeanvaluesstudy.eu/surveys/trend-file-1981-2017/`
-12. *[screenshot of the GESIS login page]* `dont see sign up`
-13. *[screenshot of the GESIS SSO error page]*
-14. `work with this folder there are all data needed`
-15. `скажи що там по країнах`
-16. `ой давай туречину ае перед початком а що треба зробити`
-17. `не зочу іспанію що ще можна`
-18. `го сербію`
-19. `який тут аутпут`
-20. `видали і поясни що треба було зробити у завдання`
-21. `this one is bad rendered  i dont see the generatios clearly also why i ddin add
+1. `дай посилання на які сайти треба зареєструватися щоб взяьи дані`
+2. `так які мені треба фалйи і де взяти зочу напйовніші дані`
+3. *[screenshot of GESIS search results]* `which`
+4. `а що я втрачаю без того файлу`
+5. `а яка країна має повні дані`
+6. `чи можу я звідси взяти всі потрібні дані`
+7. `https://europeanvaluesstudy.eu/surveys/trend-file-1981-2017/`
+8. *[screenshot of the GESIS login page]* `dont see sign up`
+9. *[screenshot of the GESIS SSO error page]*
+10. `work with this folder there are all data needed`
+11. `скажи що там по країнах`
+12. `ой давай туречину ае перед початком а що треба зробити`
+13. `не зочу іспанію що ще можна`
+14. `го сербію`
+15. `який тут аутпут`
+16. `видали і поясни що треба було зробити у завдання`
+17. `this one is bad rendered  i dont see the generatios clearly also why i ddin add
     the resilt info md files i mean raphs. also i want to see more analysis by
     cohort like prediction for 2036 if possibe`
-22. *[screenshot of the cohort chart]* `іstill overlaps badly chalge the scale`
-23. *[screenshot of the per-cohort forecast]* `тут нічого не зрозуміло треба один
+18. *[screenshot of the cohort chart]* `іstill overlaps badly chalge the scale`
+19. *[screenshot of the per-cohort forecast]* `тут нічого не зрозуміло треба один
     загальний проджекшин і оди пер когорт`
-24. *[screenshot]* `no legend with color. why can not y for sveral cohort its
+20. *[screenshot]* `no legend with color. why can not y for sveral cohort its
     relative for (1930 will die till 2036 same 1940 ) make separat graph with 3
     lines and prejoection`
-25. `nice but move legen from the graph to left or right two white part`
-26. `якщо треба розтягни або стисти графік`
-27. *[screenshot of the cohort-profile chart]* `for which year`
-28. `апдейтни лог тоді теж`
+21. `nice but move legen from the graph to left or right two white part`
+22. `якщо треба розтягни або стисти графік`
+23. *[screenshot of the cohort-profile chart]* `for which year`
+24. `апдейтни лог тоді теж`
 
 ---
 
@@ -154,7 +154,7 @@ The same source also confirmed the second half of the claim: the Joint EVS/WVS
 by merging the WVS trend file with the EVS Trend File (ZA7503) using the
 published merge syntax. I could not download ZA7503 because GESIS single
 sign-on returned "An error occurred, please login again through your
-application" (screenshot, prompt 13), so this analysis uses the WVS trend file
+application" (screenshot, prompt 9), so this analysis uses the WVS trend file
 alone. That limitation is recorded in README.md.
 
 **A second claim, checked against the data itself.** The chart labelled
