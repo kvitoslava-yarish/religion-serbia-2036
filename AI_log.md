@@ -35,6 +35,21 @@ Written as I typed them, mistakes included. Screenshots are noted in brackets.
 16. `ой давай туречину ае перед початком а що треба зробити`
 17. `не зочу іспанію що ще можна`
 18. `го сербію`
+19. `який тут аутпут`
+20. `видали і поясни що треба було зробити у завдання`
+21. `this one is bad rendered  i dont see the generatios clearly also why i ddin add
+    the resilt info md files i mean raphs. also i want to see more analysis by
+    cohort like prediction for 2036 if possibe`
+22. *[screenshot of the cohort chart]* `іstill overlaps badly chalge the scale`
+23. *[screenshot of the per-cohort forecast]* `тут нічого не зрозуміло треба один
+    загальний проджекшин і оди пер когорт`
+24. *[screenshot]* `no legend with color. why can not y for sveral cohort its
+    relative for (1930 will die till 2036 same 1940 ) make separat graph with 3
+    lines and prejoection`
+25. `nice but move legen from the graph to left or right two white part`
+26. `якщо треба розтягни або стисти графік`
+27. *[screenshot of the cohort-profile chart]* `for which year`
+28. `апдейтни лог тоді теж`
 
 ---
 
@@ -80,6 +95,32 @@ religious change is a period effect, not cohort replacement. That is the
 opposite of the Western European pattern and it became the central point of the
 scenario — and the honest explanation for why the forecast is so uncertain.
 
+**I sent four charts back as unreadable, and the fourth round found a real error.**
+The first cohort chart used seven near-identical shades of green with the labels
+written on top of each other. I rejected it. The second was redrawn with distinct
+colours but all three panels were forced onto a 0-100 axis, so the lines still
+sat on top of one another; I asked for the scale to be changed and each panel was
+rescaled to its own data range. The per-cohort forecast chart was first drawn as
+horizontal bars across three panels and was unreadable; I asked for one overall
+projection and one per-cohort projection, and it was rebuilt as a single panel.
+I then asked for the legend to be coloured and moved out of the plot area.
+
+**Asking "for which year?" caught a mistake in the analysis, not just the chart.**
+One chart was labelled "% at last observation". I asked which year that actually
+meant. It is not one year: the 1930s cohort drops out of the Serbian sample after
+2006 while every younger cohort is observed in 2017. Because 2006 was the peak of
+the religious revival, the oldest cohort appeared far more religious than the
+rest — 92% believing against about 74% — when the real difference was the year it
+had been measured in, not the generation. The chart was comparing different years
+and presenting the result as a difference between generations. It was rebuilt to
+plot one line per survey wave, so every comparison is made inside a single year.
+
+Rebuilding it also surfaced something the first version had hidden: practice does
+have a genuine cohort gradient. In 2017 the oldest cohorts attend at about 27%
+and the youngest at about 16%. That matches the period-to-cohort ratio computed
+separately (1.12 for practice against 2.8 for believing and belonging), and it is
+now stated in README.md instead of being smoothed over.
+
 **I wrote MY_FORECAST.md myself.** The AI left a template with questions and
 explicitly declined to write the forecast, on the grounds that the assignment
 asks for my own judgement. The 5–7 lines in that file are mine.
@@ -116,8 +157,15 @@ sign-on returned "An error occurred, please login again through your
 application" (screenshot, prompt 13), so this analysis uses the WVS trend file
 alone. That limitation is recorded in README.md.
 
-**A second claim I have not yet verified.** The 2001 "no denomination" artefact
-is inferred from the response distribution, not from documentation. It could be
+**A second claim, checked against the data itself.** The chart labelled
+"% at last observation" implied a single reference year. Querying
+`outputs/tables/by_cohort.csv` directly showed it was not: the last wave in which
+each cohort appears with an adequate sample is 2006 for the 1930s cohort, 2001
+for the 1920s, and 2017 for every cohort born from 1940 onwards. The label was
+wrong and the chart was rebuilt (see above).
+
+**A third claim I have not verified.** The 2001 "no denomination" artefact is
+inferred from the response distribution, not from documentation. It could be
 checked directly against the WVS 2001 Serbia questionnaire to confirm whether
 the no-denomination option was offered and how it was coded.
 
