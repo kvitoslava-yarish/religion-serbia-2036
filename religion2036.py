@@ -311,25 +311,32 @@ def charts(wv, ct, fc, cf=None):
     ax.legend(frameon=False, fontsize=8, loc="lower left")
     f.tight_layout(); f.savefig(f"{FIG}/fig1_three_dimensions.png"); plt.close(f)
 
-    # ---- Fig 2: cohorts, one panel per dimension, proper legend ----------
+    # ---- Fig 2: cohorts, one panel per dimension -------------------------
+    # Each panel is scaled to its OWN data range. On a shared 0-100 axis the
+    # cohort lines sit on top of each other and nothing is readable; zoomed in,
+    # you can see both that the cohorts are only a few points apart AND that
+    # they all move tens of points together over time.
     use = ct[(ct.n >= 60)].dropna(subset=list(DIMS), how="all")
     cohorts = sorted(c for c in use.cohort.unique()
                      if use[use.cohort == c].shape[0] >= 2 and 1930 <= c <= 1990)
-    f, axes = plt.subplots(1, 3, figsize=(10.4, 4.3), sharey=True)
+    f, axes = plt.subplots(1, 3, figsize=(11.0, 4.6))
     for ax, (dim, dcol) in zip(axes, COL.items()):
         g0 = use.dropna(subset=[dim])
         for co in cohorts:
             g = g0[g0.cohort == co].sort_values("year")
             if len(g) < 2:
                 continue
-            ax.plot(g.year, g[dim], "-o", ms=4.5, lw=2.0, color=ccol(co),
-                    alpha=.95, zorder=3, markeredgecolor="white", markeredgewidth=.8)
-        ax.set_title(dim.capitalize(), loc="left", fontsize=10.5,
-                     fontweight="bold", color=dcol, pad=8)
-        ax.set_ylim(0, 100); ax.set_xlim(1994, 2019)
+            ax.plot(g.year, g[dim], "-o", ms=5, lw=2.2, color=ccol(co),
+                    alpha=.95, zorder=3, markeredgecolor="white", markeredgewidth=1.0)
+        lo, hi = g0[dim].min(), g0[dim].max()
+        pad = max(2.0, (hi - lo) * 0.12)
+        ax.set_ylim(lo - pad, hi + pad)
+        ax.set_xlim(1994, 2019)
         ax.set_xticks([1996, 2001, 2006, 2017])
-        ax.tick_params(labelsize=8)
-    axes[0].set_ylabel("% of adults in that cohort")
+        ax.tick_params(labelsize=8.5)
+        ax.set_ylabel("% of adults in that cohort", fontsize=8.5)
+        ax.set_title(f"{dim.capitalize()}   ({lo:.0f}-{hi:.0f}% range shown)",
+                     loc="left", fontsize=10.5, fontweight="bold", color=dcol, pad=8)
     handles = [Line2D([], [], color=ccol(c), lw=2.6,
                       label=f"born {c}s  ({2017 - c - 5} yrs in 2017)")
                for c in cohorts]
@@ -337,9 +344,9 @@ def charts(wv, ct, fc, cf=None):
     f.legend(handles=handles, frameon=False, fontsize=8.5, ncol=ncol,
              loc="lower center", bbox_to_anchor=(.5, .012), columnspacing=2.2,
              handlelength=1.8, handletextpad=.6)
-    f.suptitle("Every generation moves together: the lines are parallel, not fanned out",
+    f.suptitle("Every generation moves together - note each panel has its own scale",
                x=.012, ha="left", fontsize=11, fontweight="bold", color=INK)
-    f.tight_layout(rect=[0, .16, 1, .93])
+    f.tight_layout(rect=[0, .15, 1, .93])
     f.savefig(f"{FIG}/fig2_cohorts.png"); plt.close(f)
 
     # ---- Fig 3: cohort level at last observation -------------------------

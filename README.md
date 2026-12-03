@@ -113,6 +113,11 @@ over completely.
 
 ![Every cohort across waves](outputs/figures/fig2_cohorts.png)
 
+*Each panel is scaled to its own data range so the individual cohort lines are
+readable. In absolute terms the cohorts are only a few percentage points apart —
+the vertical separation here is a zoom, not a large difference. What the chart
+shows is the shape: every generation rises to 2006 and falls after, together.*
+
 ![Cohort levels at last observation](outputs/figures/fig3_cohort_gradient.png)
 
 In Serbia the generations barely differ from each other, but every generation

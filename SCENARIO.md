@@ -48,6 +48,10 @@ happening around them.
 
 ![Every generation moves together](outputs/figures/fig2_cohorts.png)
 
+*Each panel is zoomed to its own range so the lines can be told apart. The
+generations are only a few points away from each other in reality — what matters
+is that they all bend at the same moment, in 2006.*
+
 That makes 2036 genuinely uncertain. The one force that is predictable —
 old generations being replaced by new ones — barely matters here, because the
 new ones look like the old ones.
