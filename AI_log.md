@@ -119,9 +119,6 @@ and the youngest at about 16%. That matches the period-to-cohort ratio computed
 separately (1.12 for practice against 2.8 for believing and belonging), and it is
 now stated in README.md instead of being smoothed over.
 
-**I wrote MY_FORECAST.md myself.** The AI left a template with questions and
-explicitly declined to write the forecast, on the grounds that the assignment
-asks for my own judgement. The 5–7 lines in that file are mine.
 
 ---
 
