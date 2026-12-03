@@ -1,0 +1,38 @@
+{
+  "believing": {
+    "low": 56.4,
+    "high": 83.7,
+    "mid": 70.1,
+    "core_low": 66.4,
+    "core_high": 73.7,
+    "backcast_MAE_pp": 10.0,
+    "last_obs": 74.3,
+    "last_year": 2017,
+    "scen_replacement_only": 73.7,
+    "scen_trend_continues": 66.4
+  },
+  "belonging": {
+    "low": 81.1,
+    "high": 100.0,
+    "mid": 90.5,
+    "core_low": 92.3,
+    "core_high": 95.2,
+    "backcast_MAE_pp": 11.2,
+    "last_obs": 92.9,
+    "last_year": 2017,
+    "scen_replacement_only": 94.0,
+    "scen_trend_continues": 92.5
+  },
+  "practice": {
+    "low": 1.7,
+    "high": 26.1,
+    "mid": 13.9,
+    "core_low": 11.4,
+    "core_high": 16.5,
+    "backcast_MAE_pp": 9.7,
+    "last_obs": 20.1,
+    "last_year": 2017,
+    "scen_replacement_only": 16.5,
+    "scen_trend_continues": 11.4
+  }
+}

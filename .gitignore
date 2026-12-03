@@ -1,0 +1,11 @@
+# WVS/EVS trend file - 500 MB, redistribute from the source, not here
+data/*.dta
+data/*.sav
+data/*.pkl
+data/*.zip
+*.zip
+
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

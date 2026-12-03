@@ -1,0 +1,7 @@
+held_out_wave,dimension,actual,pred_low,pred_high,pred_mid,error_pp,in_range,n_train_waves,phi,slope_mode
+2006,believing,85.5,74.1,90.2,82.1,-3.3,True,2,0.93,recent
+2006,belonging,96.3,78.9,78.9,78.9,-17.4,False,2,0.93,recent
+2006,practice,27.4,18.3,23.7,21.0,-6.4,False,2,0.93,recent
+2017,believing,74.3,85.6,96.1,90.9,16.6,False,3,0.93,recent
+2017,belonging,92.9,96.5,99.6,98.0,5.1,False,3,0.93,recent
+2017,practice,20.1,27.1,38.8,33.0,12.9,False,3,0.93,recent
