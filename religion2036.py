@@ -393,7 +393,7 @@ def charts(wv, ct, fc, cf=None):
     # they do not collide. For each cohort: open circle = where it stood in
     # 2017, shaded band + filled marker = where it is projected for 2036.
     if cf is not None and len(cf):
-        f, ax = plt.subplots(figsize=(8.6, 4.8))
+        f, ax = plt.subplots(figsize=(12.6, 5.0))
         for dim, dcol in COL.items():
             lo_c, hi_c = f"{dim}_2036_low", f"{dim}_2036_high"
             if lo_c not in cf:
@@ -416,19 +416,19 @@ def charts(wv, ct, fc, cf=None):
                             color=dcol)
         d0 = cf.sort_values("cohort").reset_index(drop=True)
         ax.set_xticks(np.arange(len(d0)))
-        ax.set_xticklabels([f"{int(r.cohort)}s\n({int(r.age_in_2036)} in 2036)"
-                            for r in d0.itertuples()], fontsize=8.5)
+        ax.set_xticklabels([f"{int(r.cohort)}s\n{int(r.age_in_2036)}"
+                            for r in d0.itertuples()], fontsize=9)
         ax.set_xlim(-.4, len(d0) - .4 + 1.0)
         ax.set_ylim(0, 100)
-        ax.set_xlabel("Birth cohort", fontsize=9)
+        ax.set_xlabel("Birth cohort  /  age that cohort reaches in 2036", fontsize=9)
         ax.set_ylabel("% of adults in that cohort")
         ax.set_title("Projected to 2036, cohort by cohort",
                      loc="left", fontweight="bold", color=INK, fontsize=12)
         dim_leg = [Line2D([], [], color=COL[d], lw=3, label=d.capitalize())
                    for d in DIMS]
         l1 = ax.legend(handles=dim_leg, frameon=False, fontsize=9.5,
-                       loc="center left", bbox_to_anchor=(.03, .52),
-                       title="Dimension", title_fontsize=9)
+                       loc="upper left", bbox_to_anchor=(1.015, 1.0),
+                       title="Dimension", title_fontsize=9.5)
         l1._legend_box.align = "left"
         ax.add_artist(l1)
         leg = [Line2D([], [], color="#777", marker="o", ls="--", mfc="white",
@@ -438,13 +438,16 @@ def charts(wv, ct, fc, cf=None):
                Line2D([], [], color="#777", marker="D", ls="", ms=7, alpha=.55,
                       label="too young to have been surveyed")]
         l2 = ax.legend(handles=leg, frameon=False, fontsize=8.6, ncol=1,
-                       loc="center left", bbox_to_anchor=(.03, .32))
+                       loc="upper left", bbox_to_anchor=(1.015, .70))
         l2._legend_box.align = "left"
-        ax.text(.03, .015,
-                "Cohorts born before 1950 are not shown: they would be over 85 in 2036.\n"
-                "Cohorts born after 2018 are not shown: they would not yet be adults.",
-                transform=ax.transAxes, fontsize=8, color=MUT, va="bottom")
-        f.tight_layout()
+        ax.text(1.015, .30,
+                "Not shown:\n"
+                "cohorts born before 1950\n"
+                "(over 85 in 2036), and\n"
+                "cohorts born after 2018\n"
+                "(not yet adults).",
+                transform=ax.transAxes, fontsize=8.2, color=MUT, va="top")
+        f.tight_layout(rect=[0, 0, .775, 1])
         f.savefig(f"{FIG}/fig5_cohort_forecast.png"); plt.close(f)
 
 
