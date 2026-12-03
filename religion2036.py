@@ -424,14 +424,26 @@ def charts(wv, ct, fc, cf=None):
         ax.set_ylabel("% of adults in that cohort")
         ax.set_title("Projected to 2036, cohort by cohort",
                      loc="left", fontweight="bold", color=INK, fontsize=12)
+        dim_leg = [Line2D([], [], color=COL[d], lw=3, label=d.capitalize())
+                   for d in DIMS]
+        l1 = ax.legend(handles=dim_leg, frameon=False, fontsize=9.5,
+                       loc="center left", bbox_to_anchor=(.03, .52),
+                       title="Dimension", title_fontsize=9)
+        l1._legend_box.align = "left"
+        ax.add_artist(l1)
         leg = [Line2D([], [], color="#777", marker="o", ls="--", mfc="white",
                       mew=2.0, ms=7, label="observed in 2017"),
                Line2D([], [], color="#777", lw=2.2, label="projected 2036 (mid)"),
                Patch(facecolor="#777", alpha=.22, label="2036 range of the two scenarios"),
                Line2D([], [], color="#777", marker="D", ls="", ms=7, alpha=.55,
-                      label="cohort too young to have been surveyed")]
-        ax.legend(handles=leg, frameon=False, fontsize=8.8, ncol=1,
-                  loc="center left", bbox_to_anchor=(.02, .47))
+                      label="too young to have been surveyed")]
+        l2 = ax.legend(handles=leg, frameon=False, fontsize=8.6, ncol=1,
+                       loc="center left", bbox_to_anchor=(.03, .32))
+        l2._legend_box.align = "left"
+        ax.text(.03, .015,
+                "Cohorts born before 1950 are not shown: they would be over 85 in 2036.\n"
+                "Cohorts born after 2018 are not shown: they would not yet be adults.",
+                transform=ax.transAxes, fontsize=8, color=MUT, va="bottom")
         f.tight_layout()
         f.savefig(f"{FIG}/fig5_cohort_forecast.png"); plt.close(f)
 
