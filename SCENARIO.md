@@ -66,8 +66,12 @@ new ones look like the old ones.
 
 ![Each cohort projected to 2036](outputs/figures/fig5_cohort_forecast.png)
 
-Projected one generation at a time, the picture is striking: the people who will
-be 21 in 2036 and the people who will be 81 end up in almost the same place.
+Projected one generation at a time, the picture is striking. The people who will
+be 81 in 2036 and the people who will be 21 end up in almost the same place:
+about seven in ten calling themselves religious, nine in ten belonging, one in
+six or seven in church monthly. Across sixty years of birth cohorts the
+believing line moves by a single percentage point.
+
 Serbia is not waiting for a less religious generation to arrive. It does not
 have one.
 

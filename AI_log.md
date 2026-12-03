@@ -8,8 +8,8 @@
 
 ## 1. Tool, tier, date
 
-Claude (Claude Opus 5), web/app interface, `[your plan tier]`.
-Single working session, **3 December 2026**, approx. 15:55–17:00 Kyiv time.
+Claude (Claude Opus 5), web/app interface.
+Single working session, **3 December 2026**, approx. 15:55–18:00 Kyiv time.
 
 The AI had direct access to my working folder and to the downloaded WVS trend
 file, so it ran the analysis on my machine rather than producing code for me to
@@ -21,13 +21,9 @@ run blind.
 
 Written as I typed them, mistakes included. Screenshots are noted in brackets.
 
-1. `підсумуй` *(pasted the assignment email)*
 2. `дай посилання на які сайти треба зареєструватися щоб взяьи дані`
 3. `так які мені треба фалйи і де взяти зочу напйовніші дані`
 4. *[screenshot of GESIS search results]* `which`
-5. *[screenshot of the GESIS download dialog]*
-6. *[screenshot of the WVS Data Download menu]*
-7. *[pasted the EVS/WVS IVS documentation page text]*
 8. `а що я втрачаю без того файлу`
 9. `а яка країна має повні дані`
 10. `чи можу я звідси взяти всі потрібні дані`
@@ -126,5 +122,3 @@ checked directly against the WVS 2001 Serbia questionnaire to confirm whether
 the no-denomination option was offered and how it was coded.
 
 ---
-
-*Fields in `[square brackets]` are for me to complete.*

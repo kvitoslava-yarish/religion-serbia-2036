@@ -77,8 +77,11 @@ That is what the self-test is for.
 ## The same forecast, cohort by cohort
 
 `outputs/tables/cohort_forecast_2036.csv` opens up the national number. Each
-birth cohort is carried forward on its own: the bar is the span between the two
-scenarios, the open circle is where that cohort actually stood in 2017.
+birth cohort is carried forward on its own. The dashed line with open circles is
+where each cohort actually stood in **2017**; the solid line with the shaded band
+is where it is projected to be in **2036**, the band being the span between the
+two scenarios. The two right-most cohorts were too young to be surveyed in 2017,
+so they have a projected point but no observation.
 
 ![Each cohort projected to 2036](outputs/figures/fig5_cohort_forecast.png)
 
@@ -95,11 +98,16 @@ scenarios, the open circle is where that cohort actually stood in 2017.
 \* Too young to have been surveyed in 2017; their level is read off the
 between-cohort gradient, so it carries no range of its own.
 
-Notice how little vertical spread there is. Every cohort, old and young, lands
-in roughly the same place: believing in the 60s–70s, belonging in the 90s,
-practice between 10 and 20 per cent. That is the whole forecast in one picture —
-and the reason the national number barely moves even though the population turns
-over completely.
+Read it left to right: the lines are almost flat. The cohort that will be 81 in
+2036 and the cohort that will be 21 land in nearly the same place — believing
+around 71–72%, belonging around 86–95%, practice around 11–18%. Across sixty
+years of birth cohorts, believing moves by one percentage point.
+
+That flatness is the whole forecast. A country secularises through cohort
+replacement only when the incoming cohorts are lower than the outgoing ones.
+Serbia's are not, so replacing the entire adult population between now and 2036
+barely moves the national figure. Whatever happens to religion in Serbia will
+have to happen to everyone at once, the way 1996–2006 did.
 
 ## Why the intervals are so wide
 

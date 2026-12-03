@@ -279,6 +279,7 @@ def charts(wv, ct, fc, cf=None):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False,
                          "axes.spines.right": False, "figure.dpi": 200,
                          "axes.grid": True, "grid.alpha": .25, "grid.linewidth": .5})
@@ -387,47 +388,51 @@ def charts(wv, ct, fc, cf=None):
         f.tight_layout(); f.savefig(f"{FIG}/fig4_backcast.png"); plt.close(f)
 
     # ---- Fig 5: every cohort projected to 2036 ---------------------------
+    # One panel. x = birth cohort, y = %. The three dimensions sit in three
+    # separate bands (practice ~10-20, believing ~60-80, belonging ~85-96) so
+    # they do not collide. For each cohort: open circle = where it stood in
+    # 2017, shaded band + filled marker = where it is projected for 2036.
     if cf is not None and len(cf):
-        f, axes = plt.subplots(1, 3, figsize=(10.4, 3.4), sharey=True)
-        for ax, (dim, dcol) in zip(axes, COL.items()):
-            lo, hi = f"{dim}_2036_low", f"{dim}_2036_high"
-            if lo not in cf:
+        f, ax = plt.subplots(figsize=(8.6, 4.8))
+        for dim, dcol in COL.items():
+            lo_c, hi_c = f"{dim}_2036_low", f"{dim}_2036_high"
+            if lo_c not in cf:
                 continue
-            d = cf.dropna(subset=[lo]).sort_values("cohort")
-            y = np.arange(len(d))
-            for i, r in enumerate(d.itertuples()):
-                a, b = getattr(r, lo), getattr(r, hi)
-                obs = r.status == "observed"
-                if abs(b - a) < 0.6:          # single-point estimate -> draw a marker
-                    ax.plot(a, i, "D", ms=7, color=ccol(r.cohort),
-                            alpha=.55, markeredgecolor=ccol(r.cohort),
-                            markeredgewidth=1.4, zorder=4)
-                else:
-                    ax.plot([a, b], [i, i], lw=7, solid_capstyle="round",
-                            color=ccol(r.cohort), alpha=.95 if obs else .45, zorder=3)
-                last = getattr(r, f"{dim}_last_obs", np.nan)
-                if np.isfinite(last):
-                    ax.plot(last, i, "o", ms=5, color="white",
-                            markeredgecolor=ccol(r.cohort), markeredgewidth=1.8,
-                            zorder=5)
-            ax.set_yticks(y)
-            ax.set_yticklabels([f"{int(r.cohort)}s" for r in d.itertuples()], fontsize=8)
-            ax.set_xlim(0, 100)
-            ax.set_title(dim.capitalize(), loc="left", fontsize=10.5,
-                         fontweight="bold", color=dcol)
-            ax.invert_yaxis()
-        axes[0].set_ylabel("Birth cohort")
-        leg = [Line2D([], [], color="#777", lw=7, alpha=.95,
-                      label="surveyed cohort: range of the two scenarios"),
+            d = cf.dropna(subset=[lo_c]).sort_values("cohort").reset_index(drop=True)
+            x = np.arange(len(d))
+            ax.fill_between(x, d[lo_c], d[hi_c], color=dcol, alpha=.22, zorder=2)
+            mid = (d[lo_c] + d[hi_c]) / 2
+            ax.plot(x, mid, "-", color=dcol, lw=2.2, zorder=3)
+            seen = d[f"{dim}_last_obs"].notna()
+            ax.plot(x[seen], d.loc[seen, f"{dim}_last_obs"], "o", ms=7, mfc="white",
+                    mec=dcol, mew=2.0, ls="--", color=dcol, lw=1.2, alpha=.85, zorder=4)
+            ax.plot(x[~seen], mid[~seen], "D", ms=7, color=dcol, alpha=.55, zorder=4)
+            ax.annotate(dim.capitalize(), (x[-1], mid.iloc[-1]), xytext=(10, 0),
+                        textcoords="offset points", color=dcol, fontsize=10,
+                        fontweight="bold", va="center")
+            for i in (0, len(d) - 1):
+                ax.annotate(f"{mid.iloc[i]:.0f}", (x[i], mid.iloc[i]), xytext=(0, -14),
+                            textcoords="offset points", ha="center", fontsize=7.5,
+                            color=dcol)
+        d0 = cf.sort_values("cohort").reset_index(drop=True)
+        ax.set_xticks(np.arange(len(d0)))
+        ax.set_xticklabels([f"{int(r.cohort)}s\n({int(r.age_in_2036)} in 2036)"
+                            for r in d0.itertuples()], fontsize=8.5)
+        ax.set_xlim(-.4, len(d0) - .4 + 1.0)
+        ax.set_ylim(0, 100)
+        ax.set_xlabel("Birth cohort", fontsize=9)
+        ax.set_ylabel("% of adults in that cohort")
+        ax.set_title("Projected to 2036, cohort by cohort",
+                     loc="left", fontweight="bold", color=INK, fontsize=12)
+        leg = [Line2D([], [], color="#777", marker="o", ls="--", mfc="white",
+                      mew=2.0, ms=7, label="observed in 2017"),
+               Line2D([], [], color="#777", lw=2.2, label="projected 2036 (mid)"),
+               Patch(facecolor="#777", alpha=.22, label="2036 range of the two scenarios"),
                Line2D([], [], color="#777", marker="D", ls="", ms=7, alpha=.55,
-                      label="cohort too young to have been surveyed"),
-               Line2D([], [], color="#777", marker="o", ls="", mfc="white",
-                      mew=1.8, label="last observed value (2017)")]
-        f.legend(handles=leg, frameon=False, fontsize=8.2, ncol=3,
-                 loc="lower center", bbox_to_anchor=(.5, -.02))
-        f.suptitle(f"Each birth cohort projected to {TARGET}: the generations end up on top of each other",
-                   x=.012, ha="left", fontsize=11, fontweight="bold", color=INK)
-        f.tight_layout(rect=[0, .10, 1, .92])
+                      label="cohort too young to have been surveyed")]
+        ax.legend(handles=leg, frameon=False, fontsize=8.8, ncol=1,
+                  loc="center left", bbox_to_anchor=(.02, .47))
+        f.tight_layout()
         f.savefig(f"{FIG}/fig5_cohort_forecast.png"); plt.close(f)
 
 
